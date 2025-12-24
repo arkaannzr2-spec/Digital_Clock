@@ -1,0 +1,237 @@
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+:root{
+    --bg-body: #f0f0f0;
+    --bg-clock: #ffffff;
+    --text-color: #222222;
+    --accent-color: #2e94e3;
+}
+
+.drak-mode {
+    --bg-body: #121212;        
+    --bg-clock: #1e1e1e;       
+    --text-color: #ffffff;     
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--bg-body);
+    transition: 0.5s;
+    overflow: hidden;
+    user-select: none;
+    position: relative;
+    perspective: 1000px;
+}
+
+/* Bingkai Cyborg */
+body::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 3px solid var(--accent-color);
+    clip-path: polygon(
+        0% 15%, 15% 0%, 85% 0%, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0% 85%
+    );
+    filter: drop-shadow(0 0 10px var(--accent-color));
+    pointer-events: none;
+    z-index: 100;
+    animation: loadingFlicker 3s infinite;
+}
+
+body::after {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 3px solid transparent;
+    background: conic-gradient(from var(--angle), transparent 70%, var(--accent-color)) border-box;;
+    -webkit-mask: 
+        linear-gradient(#fff 0 0) padding-box, 
+        linear-gradient(#fff 0 0);
+    -webkit-mask-composite: destination-out;
+    mask-composite: exclude;
+    clip-path: polygon(
+        0% 15%, 15% 0%, 85% 0%, 100% 15%, 100% 85%, 85% 100%, 15% 100%, 0% 85%
+    );
+    animation: rotateAngle 4s linear infinite;
+    z-index: 101;
+    pointer-events: none;
+}
+
+@keyframes rotateAngle {
+  to { --angle: 360deg; }
+}
+
+@keyframes loadingFlicker {
+    0% { opacity: 1; filter: drop-shadow(0 0 15px var(--accent-color)); }
+    5% { opacity: 0.4; filter: drop-shadow(0 0 5px var(--accent-color)); }
+    10% { opacity: 1; filter: drop-shadow(0 0 15px var(--accent-color)); }
+    15% { opacity: 0.8; }
+    20% { opacity: 1; }
+    100% { opacity: 1; }
+}
+
+@keyframes borderPulse {
+    0% { border-color: var(--accent-color); }
+    50% { border-color: rgba(255, 255, 255, 0.5); }
+    100% { border-color: var(--accent-color);}
+}
+
+#particleCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.datetime {
+    position: relative;
+    z-index: 110;
+    color: var(--text-color);
+    background-color: var(--bg-clock);
+    width: 380px;
+    padding: 20px 40px;
+    border-radius: 10px;
+    -webkit-box-reflect: below 1px linear-gradient(transparent, rgba(255, 255, 255, 0.1));
+    transition: 0.5s;
+    transition-property: background-color, box-shadow;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    border: none;
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    clip-path: polygon(10% 0%, 100% 0%, 100% 70%, 90% 100%, 0% 100%, 0% 30%);
+    border-left: 4px solid var(--accent-color);
+    padding: 30px 50px;
+}
+
+.datetime:hover {
+    background-color: #2e94e3;
+    box-shadow: 0 0 30px #2e94e3;
+    cursor: pointer;
+}
+
+.date {
+    font-family: "Orbitron";
+    font-size: 9px;
+    font-weight: 400;
+    text-align: center;
+    letter-spacing: 3px;
+}
+
+.time {
+    font-family: "Orbitron";
+    font-size: 40px;
+    font-weight: 900;
+    display: flex;
+    justify-self: center;
+    align-items: center;
+    color: var(--text-color);
+    line-height: 1;
+}
+
+.time span:not(:last-child) {
+    position: relative;
+    margin: 0;
+    font-weight: 900;
+    text-align: center;
+    letter-spacing: 0;
+    text-shadow: 0 0 8px var(--accent-color);
+    opacity: 0.9;
+}
+
+.colon {
+    font-size: 40px; /* Samakan ukurannya dengan angka jam */
+    font-weight: 900;
+    color: var(--text-color);
+    text-shadow: 0 0 15px var(--accent-color);
+    margin: 0 5px; /* Jarak tipis biar nggak nempel angka */
+    line-height: 1;
+    transform: translateY(-4px);
+    animation: blink 1s step-start infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0;}
+}
+
+#period {
+    font-size: 16px;
+    margin-left: 10px;
+    background: var(--accent-color);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+}
+
+.time span:last-child{
+    background-color: #2e94e3;
+    font-size: 20px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-top: 10px;
+    padding: 2px 8px;
+    border-radius: 5px;
+    transition: 0.5s;
+}
+
+.datetime:hover .time span:last-child {
+    background: #fff;
+    color: #2e94e3;
+}
+
+@media (max-width: 500px) {
+    .datetime {
+        width: 90%;
+        padding: 40px 10px;
+        border-width: 2px;
+    }
+
+    body {
+        align-items: flex-start;
+        padding-top: 60px;
+        border-width: 4px;
+    }
+
+    .datetime {
+        width: 85%;
+        padding: 20px 10px;
+        min-width: 280px;
+    }
+
+    .date {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .time {
+        font-size: 26px;
+        justify-self: center;
+    }
+
+    .colon {
+        font-size: 25px;
+        transform: translateY(-2px);
+    }
+
+    #period {
+        font-size: 14px;
+        padding: 3px 6px;
+        margin-left: 5px;
+    }
+}
